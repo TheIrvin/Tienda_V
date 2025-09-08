@@ -1,0 +1,410 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\Microsoft.SqlServer.Types.160.1000.6\build\net462\Microsoft.SqlServer.Types.props" Condition="Exists('..\packages\Microsoft.SqlServer.Types.160.1000.6\build\net462\Microsoft.SqlServer.Types.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{8FEE8514-C088-4BA1-B9FA-E86FF2E345BA}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>GestionRestauranteApp</RootNamespace>
+    <AssemblyName>GestionRestauranteApp</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.ReportViewer.Common, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.Winforms.150.1652.0\lib\net40\Microsoft.ReportViewer.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.DataVisualization, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.Winforms.150.1652.0\lib\net40\Microsoft.ReportViewer.DataVisualization.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.Design, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.Winforms.150.1652.0\lib\net40\Microsoft.ReportViewer.Design.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.ProcessingObjectModel, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.Winforms.150.1652.0\lib\net40\Microsoft.ReportViewer.ProcessingObjectModel.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.WinForms, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.Winforms.150.1652.0\lib\net40\Microsoft.ReportViewer.WinForms.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.SqlServer.Types, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.SqlServer.Types.160.1000.6\lib\net462\Microsoft.SqlServer.Types.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="carritoForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="carritoForm.Designer.cs">
+      <DependentUpon>carritoForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="clienteForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="clienteForm.Designer.cs">
+      <DependentUpon>clienteForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="compraForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="compraForm.Designer.cs">
+      <DependentUpon>compraForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="conexionSQL.cs" />
+    <Compile Include="db_menuCatalogo.cs" />
+    <Compile Include="descuentoForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="descuentoForm.Designer.cs">
+      <DependentUpon>descuentoForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="gestionForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="gestionForm.Designer.cs">
+      <DependentUpon>gestionForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="informacionForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="informacionForm.Designer.cs">
+      <DependentUpon>informacionForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="listaForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="listaForm.Designer.cs">
+      <DependentUpon>listaForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="loginForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="loginForm.Designer.cs">
+      <DependentUpon>loginForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="menuForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="menuForm.Designer.cs">
+      <DependentUpon>menuForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="MotoCata.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="MotoCata.Designer.cs">
+      <DependentUpon>MotoCata.cs</DependentUpon>
+    </Compile>
+    <Compile Include="pagoForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="pagoForm.Designer.cs">
+      <DependentUpon>pagoForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Producto.cs" />
+    <Compile Include="productoForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="productoForm.Designer.cs">
+      <DependentUpon>productoForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="productoReabastecido.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="proveedorForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="proveedorForm.Designer.cs">
+      <DependentUpon>proveedorForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="reabastecerForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="reabastecerForm.Designer.cs">
+      <DependentUpon>reabastecerForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="seleccionForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="seleccionForm.Designer.cs">
+      <DependentUpon>seleccionForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UserControl1.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControl1.Designer.cs">
+      <DependentUpon>UserControl1.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="carritoForm.resx">
+      <DependentUpon>carritoForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="clienteForm.resx">
+      <DependentUpon>clienteForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="compraForm.resx">
+      <DependentUpon>compraForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="descuentoForm.resx">
+      <DependentUpon>descuentoForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="gestionForm.resx">
+      <DependentUpon>gestionForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="informacionForm.resx">
+      <DependentUpon>informacionForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="listaForm.resx">
+      <DependentUpon>listaForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="loginForm.resx">
+      <DependentUpon>loginForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="menuForm.resx">
+      <DependentUpon>menuForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MotoCata.resx">
+      <DependentUpon>MotoCata.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="pagoForm.resx">
+      <DependentUpon>pagoForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="productoForm.resx">
+      <DependentUpon>productoForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <EmbeddedResource Include="proveedorForm.resx">
+      <DependentUpon>proveedorForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="reabastecerForm.resx">
+      <DependentUpon>reabastecerForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="seleccionForm.resx">
+      <DependentUpon>seleccionForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UserControl1.resx">
+      <DependentUpon>UserControl1.cs</DependentUpon>
+    </EmbeddedResource>
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\agregar-contacto.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\cerrar-con-llave %282%29.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\show.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\cena-de-navidad.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\bebida-fria.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\mousse.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\anadir-al-carrito.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\las-compras-en-linea.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\eliminar.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\agregar.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Images\hamburguesa.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\ingeniero.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\salida.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\configuracion-web.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\logoRes.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\casa.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\casa_32px.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\casa_32px1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\seleccionar_16px.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\casa %281%29_32px.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\seleccionar %281%29_16px.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\cerrar-sesion_32px.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\cerrar-sesion %281%29_32px.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\admin %281%29_32px.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\admin_32px.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\configuracion_32px.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\configuracion %281%29_32px.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\carrito-de-compras %281%29_32px.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\carrito-de-compras_32px.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\anadir-al-carrito_32px.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\quitar-del-carrito_32px.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\anadir-al-carrito %281%29_32px.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\quitar-del-carrito %281%29_32px.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\multa-administrativa_24px.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\informe-seo_32px.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\informe-seo %281%29_32px.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\informe-de-venta_24px.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\produccion %281%29.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\cadena-de-suministro %281%29.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\hacer-un-pedido.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\agregar-usuario.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\administrador.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\reporte-de-negocios.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\boutique.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\camiseta.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\pantalones-de-mujer.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\zapato.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\zapato-deportivo.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\camiseta %281%29.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\clothing_11069975.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\polo-shirt_680340.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\summer-shirt_11892345.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\shirt_17683258.png" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>Este proyecto hace referencia a los paquetes NuGet que faltan en este equipo. Use la restauración de paquetes NuGet para descargarlos. Para obtener más información, consulte http://go.microsoft.com/fwlink/?LinkID=322105. El archivo que falta es {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Microsoft.SqlServer.Types.160.1000.6\build\net462\Microsoft.SqlServer.Types.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.SqlServer.Types.160.1000.6\build\net462\Microsoft.SqlServer.Types.props'))" />
+  </Target>
+</Project>
